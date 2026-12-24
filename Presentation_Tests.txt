@@ -1,0 +1,38 @@
+StudyRoomPlus, slide 10. Six reproducible tests on Windows.
+
+Start each case with a fresh extracted copy of the project. Its original
+bookings.txt has two lines, "3 1001" and "10 1002". Enter each item on a
+separate line. Free counts exclude aisles. All IDs are fictional.
+
+1. Initialization, normal
+Start with the original file. Launch the program. Enter 3 1001 3 1002 5.
+Expected 10 free seats, 1001 in seat 3 and 1002 in seat 10.
+Observed 10/12, 1001 in 3 and 1002 in 10. Pass.
+
+2. Reject a second occupant
+Prepare with 2 6 1003. This leaves 9/12 free.
+Enter 2 6 1004 3 1003 3 1004 5.
+Expected rejection with 1003 still in 6 and no booking for 1004.
+Observed 9/12 free, 1003 in 6 and no booking for 1004. Pass.
+
+3. Last available seat, boundary
+Prepare with 6 2026 1 1 3 1 2 y. Seats 2 and 3 are occupied.
+Enter 2 1 1003 3 1003 5. Restart and enter 3 1003 5.
+Expected acceptance, 0/3 free with 1003 in seat 1.
+Observed 0/3 free with 1003 in 1, including after reload. Pass.
+
+4. Missing label, invalid
+Start with the original 12 seats. Enter 2 99 1 3 1001 3 1002 5.
+Expected the program to reject 99 before asking for a student ID.
+Observed Seat not found, 10/12 free, IDs still in seats 3 and 10. Pass.
+
+5. Insufficient capacity, boundary
+Start with the original two bookings. Enter 6 2026 1 1 1 1 1 3 1001 3 1002 5.
+Expected the program to reject a one-seat layout and keep both bookings.
+Observed 10/12 free and both students still in seats 3 and 10. Pass.
+
+6. Save and restart, normal
+Prepare with 6 2026 3 expand.txt y and 6 2026 3 sample.csv A01 B02 y.
+Choose 5, reopen the same program and enter 3 1001 3 1002 5.
+Expected a four-row layout with 1001 in A01 and 1002 in B02.
+Observed A01 and B02 for those IDs, the aisle intact and 14/16 free. Pass.

@@ -1,0 +1,27 @@
+﻿StudyRoomPlus class responsibilities
+
+Class         Private state                     Main responsibility
+Seat          string number, int studentId      Protect one position and its occupant.
+StudyRoom     vector<Seat> seats, int columns   Find seats, check IDs and manage the room.
+
+Seat.h
+The constructor accepts a label and starts with studentId equal to zero.
+A dash marks an aisle. Only a free seat accepts a positive student ID.
+cancel releases the seat only if the stored ID matches.
+
+StudyRoom.h and StudyRoom.cpp
+StudyRoom owns Seat objects by value in a vector. It finds a label, checks
+whether the student already has a booking, then calls Seat::book.
+It counts occupied and available seats, loads and saves the room and
+copies matching bookings to a preview. An aisle is never a seat.
+
+main.cpp and Librarian.cpp
+main creates the active room. librarianMenu creates a temporary room
+called next. previewLayout works with that room while the original stays
+intact. Confirmation copies next into the active room. The local preview
+goes out of scope when the menu returns. When main ends, the active
+room, its vector and the Seat objects in the vector go out of scope.
+
+Yang Zhuoqi covers bookings and cancellations.
+Li Bin covers layout changes, reassignment, saving and reloading.
+Slide 3 assigns the demo roles. Slide 4 explains the two classes.
